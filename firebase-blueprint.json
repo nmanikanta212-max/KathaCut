@@ -1,0 +1,263 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private creator profile, channel branding defaults, and studio preferences for a signed-in user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "channelName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "defaultLanguage": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "defaultVoice": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z]{2,3}-[A-Z]{2}-[A-Za-z0-9]+Neural$"
+        },
+        "defaultAspectRatio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1"]
+        },
+        "defaultVisualStyle": {
+          "type": "string",
+          "enum": ["cinematic", "anime", "realistic", "3d", "stock", "mixed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "channelName",
+        "defaultLanguage",
+        "defaultVoice",
+        "defaultAspectRatio",
+        "defaultVisualStyle",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BrandPreset": {
+      "title": "BrandPreset",
+      "description": "Reusable creator video template and brand preset saved under a user account.",
+      "type": "object",
+      "properties": {
+        "presetId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "videoType": {
+          "type": "string",
+          "enum": ["documentary", "storytelling", "shorts", "educational", "podcast", "trailer"]
+        },
+        "voice": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z]{2,3}-[A-Z]{2}-[A-Za-z0-9]+Neural$"
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1"]
+        },
+        "visualStyle": {
+          "type": "string",
+          "enum": ["cinematic", "anime", "realistic", "3d", "stock", "mixed"]
+        },
+        "subtitleLanguage": {
+          "type": "string",
+          "enum": ["native", "english", "tanglish", "dual"]
+        },
+        "subtitleStyle": {
+          "type": "string",
+          "enum": ["cinematic", "karaoke", "minimal", "none"]
+        },
+        "colorGrade": {
+          "type": "string",
+          "enum": ["cinematic", "moody", "vibrant", "noir", "natural"]
+        },
+        "bgmMood": {
+          "type": "string",
+          "enum": ["cinematic_ambient", "documentary_warm", "suspense_drone", "lofi_pulse", "upbeat_acoustic", "none"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "presetId",
+        "ownerId",
+        "name",
+        "videoType",
+        "voice",
+        "aspectRatio",
+        "visualStyle",
+        "subtitleLanguage",
+        "subtitleStyle",
+        "colorGrade",
+        "bgmMood",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CloudProject": {
+      "title": "CloudProject",
+      "description": "Cloud-synced video project record, favorites, and render metadata owned by a user.",
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "idea": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 2000
+        },
+        "videoType": {
+          "type": "string",
+          "enum": ["documentary", "storytelling", "shorts", "educational", "podcast", "trailer"]
+        },
+        "languageCode": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "languageName": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "voice": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z]{2,3}-[A-Z]{2}-[A-Za-z0-9]+Neural$"
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1"]
+        },
+        "targetDurationMinutes": {
+          "type": "integer"
+        },
+        "visualStyle": {
+          "type": "string",
+          "enum": ["cinematic", "anime", "realistic", "3d", "stock", "mixed"]
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["queued", "scripting", "audio", "visuals", "editing", "stitching", "completed", "failed"]
+        },
+        "totalDurationSec": {
+          "type": "number"
+        },
+        "isFavorite": {
+          "type": "boolean"
+        },
+        "tags": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "projectId",
+        "ownerId",
+        "title",
+        "idea",
+        "videoType",
+        "languageCode",
+        "languageName",
+        "voice",
+        "aspectRatio",
+        "targetDurationMinutes",
+        "visualStyle",
+        "stage",
+        "totalDurationSec",
+        "isFavorite",
+        "tags",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private creator profile and channel defaults accessible only to the owning verified user."
+    },
+    "/users/{userId}/presets/{presetId}": {
+      "schema": { "$ref": "#/entities/BrandPreset" },
+      "description": "User's saved brand templates and reusable studio presets."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/CloudProject" },
+      "description": "Cloud-synced project metadata, bookmarks/favorites, and cross-device workspace history."
+    }
+  }
+}
